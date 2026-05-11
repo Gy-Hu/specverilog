@@ -83,7 +83,7 @@ GIT = @GIT@
 CPPFLAGS = @DEFS@ -I. -I$(srcdir) @CPPFLAGS@
 CXXFLAGS = @WARNING_FLAGS@ @VERSION_FLAGS@ @CXXFLAGS@
 PICFLAGS = @PICFLAG@
-LDFLAGS = @rdynamic@ @CXXFLAGS@ @LDFLAGS@ -z muldefs
+LDFLAGS = @rdynamic@ @CXXFLAGS@ @LDFLAGS@ @MULDEFS_FLAG@
 
 all: dep config.h _pli_types.h version_tag.h ivl@EXEEXT@ version.exe iverilog-vpi.man
 	$(foreach dir,$(SUBDIRS),$(MAKE) -C $(dir) $@ && ) true

@@ -38,7 +38,7 @@ INSTALL_DATA = @INSTALL_DATA@
 
 CPPFLAGS = -I. -I.. -I$(srcdir)/.. @CPPFLAGS@ @DEFS@ @PICFLAG@
 CXXFLAGS = @WARNING_FLAGS@ @CXXFLAGS@ -std=c++11
-LDFLAGS = @LDFLAGS@ -z muldefs
+LDFLAGS = @LDFLAGS@ @MULDEFS_FLAG@
 
 all: dep vhdl.tgt vhdl.conf vhdl-s.conf
 

@@ -76,7 +76,11 @@ AC_SUBST(DEPENDENCY_FLAG, [-MD])
 AC_SUBST(WARNING_FLAGS, ["-Wall -Wshadow"])
 fi
 
-AC_SUBST(VERSION_FLAGS, ["-std=c++20"])
+AC_SUBST(VERSION_FLAGS, ["-std=c++20 -Wno-register -Wno-deprecated-register"])
+case "${host_os}" in
+    darwin*) AC_SUBST(MULDEFS_FLAG, [""]) ;;
+    *)       AC_SUBST(MULDEFS_FLAG, ["-z muldefs"]) ;;
+esac
 AC_LANG(C++)
 
 # Check that we are using either the GNU compilers or the Sun compilers

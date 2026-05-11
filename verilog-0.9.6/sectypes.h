@@ -482,7 +482,7 @@ struct TypeEnv {
 };
 
 // TODO real logic for this that handles array
-bool isDepExpr(PEIdent *exp, TypeEnv &env) {
+inline bool isDepExpr(PEIdent *exp, TypeEnv &env) {
   return exp != NULL && env.dep_exprs.contains(exp->get_name());
 }
 struct Constraint {

@@ -989,7 +989,7 @@ void Module::typecheck(SexpPrinter &printer, TypeEnv &env,
   typecheck_wires_(printer, env);
 
   auto analysis = get_paths(*this, env);
-  env.analysis  = analysis;
+  env.analysis  = std::move(analysis);
 
   if (debug_typecheck)
     cerr << "next-cycle transform" << endl;
